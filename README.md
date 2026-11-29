@@ -78,6 +78,7 @@ Continuous learning (a model that keeps learning from the answers your team conf
 
 ## What's new
 
+- **0.20.2.** vegaml is the decision engine and nothing else: one package, Apache 2.0. Documentation and packaging updated to match.
 
 ### How abstain and unbound work
 
