@@ -625,10 +625,10 @@ del _calibrate_fn, _importlib
 
 
 def __getattr__(name):
-    # Learner lives in the separate vegaml-learn package since 0.20 (noncommercial licence); it is not in
-    # __all__, so `from vegaml import *` works without it. Asking for it by name explains how to install it.
-    if name == "Learner":
-        from .learn import Learner
-
-        return Learner
+    if name in ("Learner", "Escalator", "learn"):
+        raise AttributeError(
+            "Continuous learning is not part of the open vegaml package. It is available from Embedding "
+            "Space under a commercial licence, and as the hosted vega Proxy: https://embedding.in/licence, "
+            "https://platform.embedding.in, or nandakishor@embedding.in."
+        )
     raise AttributeError("module 'vegaml' has no attribute %r" % name)

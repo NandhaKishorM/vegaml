@@ -30,9 +30,8 @@ Start with the [quick start](quickstart.md), or read [how it works](how-it-works
 - **Physics, not text generation.** Each candidate answer is a well in an energy landscape; the
   input is a particle that rolls and settles in one. Deterministic, constant cost.
 - **Any LLM as the reader.** One 14.3M engine over any frozen reader from 0.8B to 27B.
-- **Keeps learning.** With [vegaml-learn](learn.md), it learns from every answer you confirm, or
-  from a teacher it asks only when unsure. Free for noncommercial use: see
-  [Licensing](licensing.md).
+- **Keeps learning, commercially.** Continuous learning from confirmed answers or from a teacher is
+  available from Embedding Space under a commercial licence: see [Licensing](licensing.md).
 
 ## Measured
 
@@ -63,7 +62,6 @@ engine's edge is cold start and new options. The full boards, methods and caveat
 | [Structured](structured.md) | A pydantic model as the question sheet and the answer |
 | [Guard](guard.md) | A prompt-injection guard as a question sheet, and how to score one |
 | [Cascade](router.md) | The 0.8B answers what it can settle, the 4B gets the rest |
-| [Continuous learning](learn.md) | `vegaml_learn.Learner` (separate package, free for noncommercial use): answers from day one, learns from every answer you confirm |
 | [Policies](policies.md) | Load a trained policy (Studio's signed .zip), verified; every answer routed auto or review |
 | [Calibration](calibration.md) | Refit the probabilities on your own labels |
 | [Escalation](escalation.md) | The review band, `vegaml-calibrate`, and the drift watch |

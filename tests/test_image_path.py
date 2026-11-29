@@ -45,7 +45,7 @@ def test_every_package_relative_import_names_a_module_that_exists():
     import importlib.util
 
     for path in sorted(PKG.rglob("*.py")):
-        # the package this file belongs to, so `from .x import y` in vegaml/learn/ means vegaml.learn.x
+        # the package this file belongs to, so `from .x import y` in vegaml/sub/ means vegaml.sub.x
         here = ".".join(("vegaml",) + path.relative_to(PKG).parent.parts)
         for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
             if isinstance(node, ast.ImportFrom) and node.level:

@@ -68,8 +68,8 @@ readers from 0.8B to 27B, and `vegaml.attach()` connects your own. See [vega-U](
   and has no abstain flag. `mode="auto"` uses a head only where it beats the engine on the same
   rows.
 
-[Continuous learning](learn.md) builds on the second: heads that are refitted as your team
-confirms answers, with the engine answering until a head has earned its place.
+Continuous learning builds on the second: heads that are refitted as your team confirms answers. It is
+available from Embedding Space under a commercial licence, see [Licensing](licensing.md).
 
 ## The paper
 

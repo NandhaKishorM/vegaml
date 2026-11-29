@@ -10,7 +10,6 @@ Calibrated probabilities, an honest "I should not decide", 73k tokens of context
 <p align="center">
   <a href="https://pypi.org/project/vegaml/"><img src="https://img.shields.io/pypi/v/vegaml?label=vegaml&color=3775A9" alt="vegaml on PyPI" /></a>
   <a href="https://github.com/NandhaKishorM/vegaml/blob/main/LICENSE"><img src="https://img.shields.io/badge/vegaml-Apache%202.0-green" alt="vegaml: Apache 2.0" /></a>
-  <a href="https://github.com/NandhaKishorM/vegaml/blob/main/learn/LICENSE"><img src="https://img.shields.io/badge/vegaml--learn-noncommercial-orange" alt="vegaml-learn: noncommercial" /></a>
   <a href="https://github.com/sponsors/NandhaKishorM"><img src="https://img.shields.io/badge/Sponsor-ea4aaa?logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub" /></a>
 </p>
 
@@ -60,17 +59,11 @@ out = v.decide("Third notice. Pay the overdue invoice now.",
 out["answers"]["team"]["choice"]                    # 'billing', with probs, a conformal set and abstain
 ```
 
-## Two packages, two licences
+## Licence at a glance
 
-This repository is dual-licensed by path. The short version is below; the full statement is in [LICENSING.md](https://github.com/NandhaKishorM/vegaml/blob/main/LICENSING.md).
+**vegaml is Apache 2.0**: the decision engine, heads fitted on your labels, calibration, policies, images, audio, video and serving are free for any use, including commercial.
 
-| Package | What is in it | Licence |
-|---|---|---|
-| **vegaml** (`pip install vegaml`) | The decision engine, heads fitted on your labels, calibration, policies, images, audio, video, serving | **Apache 2.0.** Free for any use, including commercial. |
-| **vegaml-learn** (`pip install vegaml-learn`, the [`learn/`](https://github.com/NandhaKishorM/vegaml/tree/main/learn) folder) | Continuous learning, landscape learning, the teacher loop, the vega Proxy | **Noncommercial only** ([PolyForm Noncommercial 1.0.0](https://github.com/NandhaKishorM/vegaml/blob/main/learn/LICENSE)). Free for research, study, personal projects, charities, schools and government. |
-
-> [!IMPORTANT]
-> **Using vegaml-learn in a company, a product or a paid service needs a commercial licence.** That covers `Learner`, `Escalator`, `python -m vegaml_learn proxy` and `laya.Learner`. Terms, and a quote for your company: [embedding.in/licence](https://embedding.in/licence). Quote: [nandakishor@embedding.in](mailto:nandakishor@embedding.in). The learner that shipped inside vegaml 0.17 to 0.19 stays Apache 2.0.
+Continuous learning (a model that keeps learning from the answers your team confirms, or from a teacher model) is not part of this open package. It is available from Embedding Space under a commercial licence, and as the hosted vega Proxy at [platform.embedding.in](https://platform.embedding.in). Write to nandakishor@embedding.in or see [embedding.in/licence](https://embedding.in/licence).
 
 ## What it does
 
@@ -79,19 +72,12 @@ This repository is dual-licensed by path. The short version is below; the full s
 - **Abstain and unbound.** Every engine answer carries a calibrated probability, a conformal answer set, an `abstain` flag when it should not commit, and an `unbound` flag when the input sits far from every answer (likely off-distribution).
 - **Physics, not text generation.** Each candidate answer is a well in an energy landscape; the input becomes a particle that rolls and settles in one of them. Deterministic, constant cost, nothing generated. See [How it works](#how-it-works).
 - **Any LLM as the reader.** vega-U is one 14.3M engine over any frozen reader from 0.8B to 27B, and `vegaml.attach()` connects your own.
-- **Keeps learning (vegaml-learn).** A `Learner` answers from day one and learns from every answer you confirm; an `Escalator` asks a teacher only when vega is unsure; the vega Proxy does both in front of the OpenAI or Anthropic API. See [Continuous learning](#continuous-learning).
+- **Keeps learning, as a commercial add-on.** Continuous learning (a model that keeps learning from the answers your team confirms, or from a teacher model) is not part of this open package. It is available from Embedding Space under a commercial licence, and as the hosted vega Proxy at [platform.embedding.in](https://platform.embedding.in). Write to nandakishor@embedding.in or see [embedding.in/licence](https://embedding.in/licence).
 
 **Hosted:** the vega Proxy runs at [platform.embedding.in](https://platform.embedding.in), with 10,000 decisions a month free. Point your OpenAI or Anthropic client at it and it learns your decisions from your LLM, then answers the routine ones itself in about 50 ms.
 
 ## What's new
 
-- **Checking the teacher, new in vegaml-learn (noncommercial).** A learner that learns from a teacher copies a teacher that is wrong: with a teacher that swaps 7% of answers on purpose, vega went from 79% right on those answers to 0%, and nothing in the loop noticed. `Escalator(learner, teacher, check=records)` takes about 200 records a person has answered, asks the teacher about them mixed into the traffic, and on a failed check suspends the teacher and forgets what it taught since the trouble began (`learner.forget`). A swap from the first day was stopped before the first decision in 6 of 6 runs; one that began mid-stream was caught in 5 of 6, and an honest teacher was never suspended in 29. [Guide](https://nandhakishorm.github.io/vegaml/learn/#checking-the-teacher).
-- **Landscape learning, new in 0.20 (vegaml-learn, noncommercial, opt-in).** `VEGA_LEARN_HEAD=landscape` makes the learner learn by reshaping the energy landscape itself: every answer gets a well placed from its confirmed examples, and the answer is the well the input settles in. It is level with the default head on questions with a few answers, behind it on questions with 60 or more answers until it has several hundred examples, and faster to fit past about a thousand examples (0.6 s against 4.8 s at 3,000). [Details](learn/README.md#landscape-learning).
-- **Continuous learning has its own package and licence, new in 0.20.** `pip install vegaml-learn` for `Learner`, `Escalator` and the vega Proxy. It is free for noncommercial use; commercial use needs a [licence](https://embedding.in/licence). Existing imports (`from vegaml import Learner`, `vegaml.learn`, `python -m vegaml.learn`) keep working once it is installed.
-- **vega Proxy, new in 0.19 (vegaml-learn).** `python -m vegaml_learn proxy` sits in front of the OpenAI or Anthropic API. Requests that ask for structured choices or yes/no fields are decisions: your LLM answers them while vega learns, and vega answers the ones it has earned (95% agreement over 30 checks, per question; 5% still checked forever). Everything else passes through. Every request is recorded (who answered, model, time, tokens, cost, savings, confidence; never the content), with per-user keys and an admin API. Measured: about half of a Claude or GPT decision bill saved at steady state. Hosted at [platform.embedding.in](https://platform.embedding.in).
-- **Corrections and calibration, new in 0.19 (vegaml-learn).** `learner.feedback(record, answers, correction=True)` replaces the earlier answer for the same record and is never held as drift. `learner.calibrate(examples)` fits a temperature per question, so a confidence of 0.9 means about 90% right; it is saved with the learner and in its bundle, and `Escalator(line="calibrated")` starts from the calibrated bars. Learners also read images, audio (via its transcript) and long conversations (`context="full" | "recent" | "last"`).
-- **A teacher for what it is unsure of, new in 0.18 (vegaml-learn).** `vegaml_learn.Escalator(learner, teacher)` sends only what vega abstains on, finds unbound or is not yet sure of to a teacher (a review queue, a rules engine, a model you serve with `vllm_teacher()`, or Claude via `claude_teacher()`), serves the teacher's answer and learns from it. With Claude Opus 5 as the teacher on a 3,000-record intent stream, vega alone went from 35% to 85% right and the share sent to the teacher fell from 100% to 43%; with Qwen3.8-27B served on your own GPU instead, 35% to 79% at no API cost. On 12 public tasks it learned the teacher's policy on 7 with no labels from anyone. [Guide](docs/learn.md#a-teacher-for-what-it-is-unsure-of).
-- **Continuous learning, new in 0.17 (vegaml-learn).** `vegaml_learn.Learner` answers from day one and learns from every answer your team confirms, on your own machine: across 14 decision templates, 85% right on day one and 96% after 120 confirmed answers. Learning takes seconds on a CPU, with no GPU and no fine-tuning. [Guide](docs/learn.md).
 
 ### How abstain and unbound work
 
@@ -107,7 +93,7 @@ The input becomes a particle in a small decision space where every candidate ans
 
 | | day one | after 40 confirmed answers | after 120 |
 |---|---|---|---|
-| vega, `vegaml.Learner` | 84.7% | 91.6% | **96.0%** |
+| vega with continuous learning | 84.7% | 91.6% | **96.0%** |
 | Jev 1.14, confirmed answers written into its criteria | **89.5%** | 91.5% | 92.6% |
 
 Jev leads on day one (23 of 31 questions); they are level at 40; vega leads at 120 (12 wins, 7 losses, 12 ties). Jev cannot be taught, only prompted, and is a hosted API (364 ms a request from India).
@@ -563,32 +549,9 @@ name; the loader remaps them, so an older checkpoint still loads with its predic
 
 ## Continuous learning
 
-In the separate package [vegaml-learn](learn/README.md): `pip install vegaml-learn`. Free for noncommercial use
-(PolyForm Noncommercial 1.0.0); commercial use needs a [paid licence](https://embedding.in/licence) (nandakishor@embedding.in).
+Continuous learning (a model that keeps learning from the answers your team confirms, or from a teacher model) is not part of this open package. It is available from Embedding Space under a commercial licence, and as the hosted vega Proxy at [platform.embedding.in](https://platform.embedding.in). Write to nandakishor@embedding.in or see [embedding.in/licence](https://embedding.in/licence).
 
-```python
-from vegaml_learn import Learner
-
-learner = Learner(questions, examples=rows, workdir="./vega-state")   # rows: [(text, {question: answer})]
-out = learner.decide("I was charged twice this month")
-learner.feedback("I was charged twice this month", {"team": "billing"})   # learns every 50, in the background
-```
-
-Each question gets a small head over vega's frozen features, refitted as confirmed answers arrive. A
-head answers only when it beats vega's own answer on the same rows; a batch that sharply disagrees
-with what was learned is held for you to accept or discard; one step can be undone; state is saved
-and resumed. `python -m vegaml_learn serve` runs it as a REST API with JWT (`pip install
-"vegaml-learn[serve]"`). Full guide: [Continuous learning](https://nandhakishorm.github.io/vegaml/learn/), also at [embedding.in/docs/continuous-learning](https://embedding.in/docs/continuous-learning).
-
-With no one confirming answers, give it a teacher. Only what vega is unsure of goes to the teacher, its
-answer is served and learned from, and a 5% audit keeps a confident head honest:
-
-```python
-from vegaml_learn import Escalator, vllm_teacher
-
-desk = Escalator(learner, teacher=vllm_teacher())        # your own model; or claude_teacher(), or any function
-desk.decide("I was charged twice")["answers"]["team"]["source"]   # "teacher" until vega has learned
-```
+What it does, measured: across 14 decision templates it went from 84.7% right on day one to 96.0% after 120 confirmed answers, and with a language model as the only teacher it went from 35% to 85% on 59 assistant intents while the share of records sent to the teacher fell from 100% to 43%. The method is described in the [documentation](https://nandhakishorm.github.io/vegaml/vision/).
 
 ## vega-U: one engine, any reader
 
@@ -684,7 +647,7 @@ vegaml is built by [Embedding Space](https://embedding.in), a foundational AI la
 | --- | --- | --- |
 | 1 | [laya](https://github.com/NandhaKishorM/laya), the System 1 decision model: one pass, no text generated | Shipped |
 | 2 | vega, a decision engine built on physics ([how it works](#how-it-works)) | Shipped |
-| 3 | Continuous learning from a person or an LLM teacher ([vegaml-learn](#continuous-learning)) | Shipped |
+| 3 | Continuous learning from a person or an LLM teacher ([commercial](#continuous-learning)) | Shipped |
 | 4 | Direct weight-space editing: a decision policy written straight into a model's weights, with no training run ([what we measured](https://embedding.in/blog/a-decision-skill-written-into-the-weights)) | In use |
 | 5 | Abstain and unbound for every LLM, so a chatbot or an agent can stop and hand over instead of guessing | Research |
 | 6 | Systems that improve themselves from their own checked answers, under human control | Research, early; no claim yet |
@@ -906,6 +869,4 @@ pickle. Tests enforce that allow-list, and CI fails on any `pickle`, `torch.load
 
 ## Licence
 
-Dual-licensed by path, see [LICENSING.md](LICENSING.md). vegaml is Apache 2.0. The `learn/` folder (the vegaml-learn package: continuous learning, the teacher loop
-and the vega Proxy) is under the PolyForm Noncommercial License 1.0.0, see [learn/LICENSE](learn/LICENSE);
-commercial use of it needs a paid licence: [embedding.in/licence](https://embedding.in/licence), or write to nandakishor@embedding.in.
+Apache 2.0, see [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md). Continuous learning is not part of this repository; it is licensed commercially by Embedding Space: [embedding.in/licence](https://embedding.in/licence), or write to nandakishor@embedding.in.
