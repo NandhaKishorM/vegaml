@@ -49,10 +49,6 @@ video = ["av>=12", "pillow>=10.0"]
 dev = ["pytest>=8.0", "ruff>=0.6", 'tomli>=2.0; python_version < "3.11"']
 # `pip install vegaml[serve]` adds the HTTP server (vegaml.serve / the vegaml-serve command).
 serve = ["fastapi>=0.110", "uvicorn>=0.27"]
-# Continuous learning (Learner, Escalator, the vega Proxy) is its own package since 0.20: `pip install
-# vegaml-learn`, free for noncommercial use (PolyForm Noncommercial 1.0.0). It lives in learn/ and is
-# deliberately not an extra here, so installing vegaml never brings in noncommercial code.
-# `pip install vegaml[mlx]` runs the decision engine on Apple silicon without torch (vegaml.mlx_engine).
 mlx = ['mlx>=0.30; platform_machine == "arm64" and sys_platform == "darwin"']
 # `pip install vegaml[onnx]` adds export (vegaml.onnx_export) and the onnxruntime path; onnxscript is
 # what torch.onnx.export itself needs at trace time.
@@ -77,7 +73,7 @@ Repository = "https://github.com/NandhaKishorM/vegaml"
 Issues = "https://github.com/NandhaKishorM/vegaml/issues"
 
 [tool.setuptools]
-packages = ["vegaml", "vegaml.learn"]
+packages = ["vegaml"]
 
 [tool.setuptools.package-data]
 vegaml = ["py.typed"]
@@ -98,14 +94,8 @@ select = ["E", "F", "W", "I", "B"]
 exclude = ["vegaml/_common.py", "vegaml/_api.py", "vegaml/_vision.py"]
 
 [tool.ruff.lint.isort]
-# learn/ is its own distribution, but it is this repository's code: sort it with vegaml, not as third party.
-known-first-party = ["vegaml", "vegaml_learn"]
+known-first-party = ["vegaml"]
 
-[tool.ruff.lint.per-file-ignores]
-# FastAPI declares dependencies as argument defaults, Depends(...), by design.
-"learn/vegaml_learn/serve.py" = ["B008"]
-# A results-table script, kept as it was run.
-"learn/bench/teacher_check/*.py" = ["E501", "E702", "E731", "E402", "B905"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

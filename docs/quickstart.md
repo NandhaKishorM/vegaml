@@ -68,9 +68,8 @@ see [Policies](policies.md).
 
 ## Keep learning
 
-The vegaml-learn package adds a learner that answers from day one and learns from every answer you confirm,
-and a teacher loop that asks a person or an LLM only when vega is unsure. It is a separate package,
-free for noncommercial use: see [Continuous learning](learn.md) and [Licensing](licensing.md).
+Continuous learning, a model that learns from every answer you confirm or from a teacher model, is
+available from Embedding Space under a commercial licence: see [Licensing](licensing.md).
 
 ## Where next
 

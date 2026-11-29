@@ -17,9 +17,7 @@ nav:
       - langchain.md
       - glob: "*"
         ignore_no_matches: true
-  - Continuous learning:
-      - learn.md
-      - licensing.md
+  - licensing.md
   - Serving:
       - cli.md
       - http-api.md

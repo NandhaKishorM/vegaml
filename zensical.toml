@@ -8,7 +8,7 @@ site_url = "https://nandhakishorm.github.io/vegaml/"
 repo_url = "https://github.com/NandhaKishorM/vegaml"
 repo_name = "NandhaKishorM/vegaml"
 edit_uri = "edit/main/docs/"
-copyright = "vegaml: Apache 2.0. vegaml-learn: PolyForm Noncommercial 1.0.0. Embedding Space."
+copyright = "vegaml: Apache 2.0. Embedding Space."
 # The navigation order lives in docs/.nav.yml, read by the awesome-nav plugin below. A page it
 # does not list still appears, so a new page needs no edit here.
 
@@ -36,10 +36,9 @@ toggle.name = "Switch to light mode"
 
 [project.plugins.awesome-nav]
 
-# API reference pages under docs/reference/ are generated from the docstrings in vegaml/ and
-# learn/vegaml_learn/.
+# API reference pages under docs/reference/ are generated from the docstrings in vegaml/.
 [project.plugins.mkdocstrings.handlers.python]
-paths = [".", "learn"]
+paths = ["."]
 
 [project.plugins.mkdocstrings.handlers.python.options]
 docstring_style = "google"
