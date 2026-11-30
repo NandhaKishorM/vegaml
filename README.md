@@ -80,6 +80,7 @@ Continuous learning (a model that keeps learning from the answers your team conf
 
 ## What's new
 
+- **0.20.6.** Gemma 4 E2B and E4B load as readers: their audio part has no sdpa attention, so that part alone falls back to eager and the text layers vega reads keep sdpa.
 - **0.20.2.** vegaml is the decision engine and nothing else: one package, Apache 2.0. Documentation and packaging updated to match.
 
 ### How abstain and unbound work

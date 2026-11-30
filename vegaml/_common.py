@@ -407,6 +407,23 @@ def set_cpu_threads(threads=None):
 
 
 # ----------------------------------------------------------------------------- frozen perception
+
+def load_causal_lm(path, **kw):
+    """The reader with sdpa attention. A multimodal reader whose audio (or other) part has no sdpa kernel, as in
+    Gemma 4 E2B and E4B, refuses sdpa for the whole model; then every part that has sdpa keeps it and only the
+    parts named audio fall back to eager, so the text layers vega reads run at full speed."""
+    from transformers import AutoConfig, AutoModelForCausalLM, PretrainedConfig
+
+    try:
+        return AutoModelForCausalLM.from_pretrained(path, attn_implementation="sdpa", **kw)
+    except ValueError as e:
+        if "does not support an attention implementation" not in str(e):
+            raise
+    c = AutoConfig.from_pretrained(path)
+    subs = [k for k, v in vars(c).items() if k.endswith("_config") and isinstance(v, PretrainedConfig)]
+    how = {k: ("eager" if "audio" in k else "sdpa") for k in subs}
+    return AutoModelForCausalLM.from_pretrained(path, attn_implementation=how, **kw)
+
 class Perception:
     """Frozen causal LM, cut off after the deepest layer we read. Returns pooled span features, never trained."""
 
@@ -418,7 +435,7 @@ class Perception:
         major, minor = (int(x) for x in transformers.__version__.split(".")[:2])
         # `dtype=` replaced `torch_dtype=` in 4.56; older versions would silently ignore it and load fp32
         kw = {"dtype": dtype} if (major, minor) >= (4, 56) else {"torch_dtype": dtype}
-        self.model = AutoModelForCausalLM.from_pretrained(path, attn_implementation="sdpa", **kw)
+        self.model = load_causal_lm(path, **kw)
         self.model.to(device).eval()
         for p in self.model.parameters():
             p.requires_grad_(False)
