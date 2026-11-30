@@ -17,7 +17,7 @@ Calibrated probabilities, an honest "I should not decide", 73k tokens of context
   <a href="#quick-start">Quick start</a> ·
   <a href="https://nandhakishorm.github.io/vegaml/">Docs</a> ·
   <a href="#benchmarks-at-a-glance">Benchmarks</a> ·
-  <a href="https://platform.embedding.in">Hosted proxy</a> ·
+  <a href="https://embedding.in">For teams</a> ·
   <a href="https://embedding.in/licence">Commercial licence</a> ·
   <a href="#where-this-is-going">Vision</a>
 </p>
@@ -63,7 +63,7 @@ out["answers"]["team"]["choice"]                    # 'billing', with probs, a c
 
 **vegaml is Apache 2.0**: the decision engine, heads fitted on your labels, calibration, policies, images, audio, video and serving are free for any use, including commercial.
 
-Continuous learning (a model that keeps learning from the answers your team confirms, or from a teacher model) is not part of this open package. It is available from Embedding Space under a commercial licence, and as the hosted vega Proxy at [platform.embedding.in](https://platform.embedding.in). Write to nandakishor@embedding.in or see [embedding.in/licence](https://embedding.in/licence).
+Continuous learning (a model that keeps learning from the answers your team confirms, or from a teacher model) is not part of this open package. It is available from Embedding Space under a commercial licence. Write to nandakishor@embedding.in or see [embedding.in/licence](https://embedding.in/licence).
 
 ## What it does
 
@@ -72,9 +72,9 @@ Continuous learning (a model that keeps learning from the answers your team conf
 - **Abstain and unbound.** Every engine answer carries a calibrated probability, a conformal answer set, an `abstain` flag when it should not commit, and an `unbound` flag when the input sits far from every answer (likely off-distribution).
 - **Physics, not text generation.** Each candidate answer is a well in an energy landscape; the input becomes a particle that rolls and settles in one of them. Deterministic, constant cost, nothing generated. See [How it works](#how-it-works).
 - **Any LLM as the reader.** vega-U is one 14.3M engine over any frozen reader from 0.8B to 27B, and `vegaml.attach()` connects your own.
-- **Keeps learning, as a commercial add-on.** Continuous learning (a model that keeps learning from the answers your team confirms, or from a teacher model) is not part of this open package. It is available from Embedding Space under a commercial licence, and as the hosted vega Proxy at [platform.embedding.in](https://platform.embedding.in). Write to nandakishor@embedding.in or see [embedding.in/licence](https://embedding.in/licence).
+- **Keeps learning, as a commercial add-on.** Continuous learning (a model that keeps learning from the answers your team confirms, or from a teacher model) is not part of this open package. It is available from Embedding Space under a commercial licence. Write to nandakishor@embedding.in or see [embedding.in/licence](https://embedding.in/licence).
 
-**Hosted:** the vega Proxy runs at [platform.embedding.in](https://platform.embedding.in), with 10,000 decisions a month free. Point your OpenAI or Anthropic client at it and it learns your decisions from your LLM, then answers the routine ones itself in about 50 ms.
+> **For teams, from Embedding Space: [one coding style for your whole team](https://embedding.in).** An MCP server that makes every teammate's Claude Code, Codex or Cursor build the way your lead developer decided. [Get a key](https://platform.embedding.in) · [Docs](https://platform.embedding.in/docs)
 
 ## What's new
 
@@ -111,8 +111,6 @@ Jev leads on day one (23 of 31 questions); they are level at 40; vega leads at 1
 **vega-U across readers**, one byte-identical engine, 50,676 held-out records: 0.8B 76.5%, 4B 79.1%, 27B 81.1%, ECE 0.010 to 0.021 ([full board](#benchmarks)). **New options**: on 15 intents never trained on, the engine answers 59.7% zero-shot, which a fitted classifier cannot do at all.
 
 **Where it loses.** Zero-shot on generic public suites, a large hosted model leads. As a prompt-injection gate on real traffic (ToxicChat, 1.8% attacks), Jev untaught catches 79.1% at 0.3% refused against 73.0% at 0.7% for a fitted head. On familiar labels with enough examples, a plain classifier on the same features matches or beats the engine; the engine's edge is cold start and new options.
-
-> **[Studio, from Embedding Space](https://studio.embedding.in)** builds the starting set for your questions and runs it for you.
 
 Typed decisions from a frozen language model and a small physics engine. You give it a **state** and a
 **question whose answer type is fixed in advance**; it returns a value your code can use directly: a
@@ -508,7 +506,7 @@ pip install "vegaml[video]"
 *Added in 0.16.0.*
 
 ```python
-policy = vegaml.load_policy("acme-policy.zip")     # Embedding Studio's download, verified
+policy = vegaml.load_policy("acme-policy.zip")     # a signed policy file, verified
 out = policy.decide("I was charged twice")
 out["route"]                                       # "auto" or "review", with a reason per answer
 ```
@@ -550,7 +548,7 @@ name; the loader remaps them, so an older checkpoint still loads with its predic
 
 ## Continuous learning
 
-Continuous learning (a model that keeps learning from the answers your team confirms, or from a teacher model) is not part of this open package. It is available from Embedding Space under a commercial licence, and as the hosted vega Proxy at [platform.embedding.in](https://platform.embedding.in). Write to nandakishor@embedding.in or see [embedding.in/licence](https://embedding.in/licence).
+Continuous learning (a model that keeps learning from the answers your team confirms, or from a teacher model) is not part of this open package. It is available from Embedding Space under a commercial licence. Write to nandakishor@embedding.in or see [embedding.in/licence](https://embedding.in/licence).
 
 What it does, measured: across 14 decision templates it went from 84.7% right on day one to 96.0% after 120 confirmed answers, and with a language model as the only teacher it went from 35% to 85% on 59 assistant intents while the share of records sent to the teacher fell from 100% to 43%. The method is described in the [documentation](https://nandhakishorm.github.io/vegaml/vision/).
 
