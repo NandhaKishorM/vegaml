@@ -74,7 +74,7 @@ Continuous learning (a model that keeps learning from the answers your team conf
 - **Any LLM as the reader.** vega-U is one 14.3M engine over any frozen reader from 0.8B to 27B, and `vegaml.attach()` connects your own.
 - **Keeps learning, as a commercial add-on.** Continuous learning (a model that keeps learning from the answers your team confirms, or from a teacher model) is not part of this open package. It is available from Embedding Space under a commercial licence. Write to nandakishor@embedding.in or see [embedding.in/licence](https://embedding.in/licence).
 
-> **For teams, from Embedding Space: [one coding style for your whole team](https://embedding.in).** An MCP server that makes every teammate's Claude Code, Codex or Cursor build the way your lead developer decided. [Get a key](https://platform.embedding.in) · [Docs](https://platform.embedding.in/docs)
+> **From Embedding Space: [vega, a decision engine that keeps learning](https://embedding.in).** Point your LLM client's base URL at vega: it answers your app's routine decisions, learns from every LLM answer and every correction your people make, and asks the LLM less over time (99% to 40% of calls across 3,000 requests, at the LLM's accuracy). It runs on a small CPU, and banks and regulated teams can license it for their own machines. Also: [team rules for AI coding agents](https://embedding.in/team-rules). [Get a key](https://platform.embedding.in) · [Docs](https://platform.embedding.in/docs) · [Enterprise licence](https://embedding.in/#enterprise)
 
 ## What's new
 
