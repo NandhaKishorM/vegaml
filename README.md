@@ -59,6 +59,8 @@ out = v.decide("Third notice. Pay the overdue invoice now.",
 out["answers"]["team"]["choice"]                    # 'billing', with probs, a conformal set and abstain
 ```
 
+**Continuous learning: [embedding.in](https://embedding.in).** vega, our decision engine that keeps learning from your LLM's answers and your people's corrections, and asks the LLM less over time. Use it as a hosted API, or license it to run on your own CPUs.
+
 ## Licence at a glance
 
 **vegaml is Apache 2.0**: the decision engine, heads fitted on your labels, calibration, policies, images, audio, video and serving are free for any use, including commercial.
