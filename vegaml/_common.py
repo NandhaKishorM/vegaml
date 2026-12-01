@@ -28,6 +28,7 @@ except Exception:
 
 import hashlib
 import json
+import logging
 import math
 import os
 import random
@@ -37,6 +38,8 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+
+logger = logging.getLogger(__name__)
 
 QTYPES = {"choice": 0, "score": 1, "boolean": 2}
 QTYPE_NAMES = {v: k for k, v in QTYPES.items()}
@@ -399,10 +402,10 @@ def set_cpu_threads(threads=None):
         return n
     n = torch.get_num_threads()
     if n > 1:
-        print("vega: %d torch threads on CPU, torch's default. The best value here belongs to the "
-              "reader: on the shipped Qwen3.5 readers one thread measured 4.9x faster than four, "
-              "with identical answers, while a plain-transformer reader preferred four. Pass "
-              "threads=N to vegaml.load(); bench/cpu_path.py sweeps it on this box." % n)
+        logger.warning("vega: %d torch threads on CPU, torch's default. The best value here belongs to the "
+                       "reader: on the shipped Qwen3.5 readers one thread measured 4.9x faster than four, "
+                       "with identical answers, while a plain-transformer reader preferred four. Pass "
+                       "threads=N to vegaml.load(); bench/cpu_path.py sweeps it on this box.", n)
     return n
 
 
