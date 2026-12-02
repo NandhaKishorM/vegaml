@@ -7,6 +7,8 @@
 <p align="center"><b>Typed decisions from a frozen language model and a small physics engine.</b><br/>
 Calibrated probabilities, an honest "I should not decide", 73k tokens of context, text, images, audio and video.</p>
 
+<p align="center">From <a href="https://embedding.in">Embedding Space</a>, an AI lab for the world: pushing AI toward accelerated learning, with calibrated decision engines and alignment.</p>
+
 <p align="center">
   <a href="https://pypi.org/project/vegaml/"><img src="https://img.shields.io/pypi/v/vegaml?label=vegaml&color=3775A9" alt="vegaml on PyPI" /></a>
   <a href="https://github.com/NandhaKishorM/vegaml/blob/main/LICENSE"><img src="https://img.shields.io/badge/vegaml-Apache%202.0-green" alt="vegaml: Apache 2.0" /></a>
@@ -73,6 +75,7 @@ Continuous learning (a model that keeps learning from the answers your team conf
 
 ## What's new
 
+- **0.20.8.** One line at the top of the README, the model cards and the PyPI page on the lab behind vegaml, Embedding Space, with a link to [embedding.in](https://embedding.in). No code changes.
 - **0.20.7.** README, docs and docstrings trimmed to the open package. Decisions are unchanged.
 - **0.20.6.** Gemma 4 E2B and E4B load as readers: their audio part has no sdpa attention, so that part alone falls back to eager and the text layers vega reads keep sdpa.
 - **0.20.2.** vegaml is the decision engine and nothing else: one package, Apache 2.0. Documentation and packaging updated to match.

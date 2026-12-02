@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vegaml"
-version = "0.20.7"
+version = "0.20.8"
 description = "Typed decisions from a frozen language model and a small physics engine: calibrated probabilities, conformal sets, 73k context, images, speech."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -67,6 +67,7 @@ vegaml-calibrate = "vegaml.recalibrate:main"
 
 [project.urls]
 Homepage = "https://github.com/NandhaKishorM/vegaml"
+"Embedding Space" = "https://embedding.in"
 Documentation = "https://nandhakishorm.github.io/vegaml/"
 Repository = "https://github.com/NandhaKishorM/vegaml"
 Issues = "https://github.com/NandhaKishorM/vegaml/issues"
