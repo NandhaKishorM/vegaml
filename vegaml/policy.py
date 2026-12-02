@@ -2,7 +2,7 @@
 
     import vegaml
 
-    policy = vegaml.load_policy("acme-policy.zip")    # Embedding Studio's download, or a folder
+    policy = vegaml.load_policy("acme-policy.zip")    # a signed policy file, or a folder
     print(policy.verified)                            # {"status": "signed", "signed_by": ...}
     out = policy.decide("I was charged twice")        # the policy's own questions
     out["route"]                                      # "auto" or "review", for the whole record
@@ -13,8 +13,8 @@
 
 A policy is the trained layer on top of the frozen reader: one small head per question
 (``heads.npz``), the calibration those heads were measured with (``calibration.json``, review
-band included) and the questions they answer (``questions.json``). Studio adds a manifest
-(``manifest.json``) and a signature (``manifest.sig``).
+band included) and the questions they answer (``questions.json``). A signed policy adds a
+manifest (``manifest.json``) and a signature (``manifest.sig``).
 
 **Verified before anything is installed.** :func:`load_policy` checks, in this order:
 
@@ -74,9 +74,8 @@ __all__ = ["Policy", "PolicyError", "load_policy", "fit_policy", "save_policy", 
            "TRUSTED_KEYS", "HEAD_ARRAYS"]
 
 #: Public keys whose signatures vegaml accepts, by key id (the first 16 hex characters of the
-#: SHA-256 of the raw public key). Embedding Space signs every policy Studio exports with the
-#: private half, which never leaves its servers. The same key is served at
-#: ``/v1/policy-signing-key`` on the Studio API.
+#: SHA-256 of the raw public key). The key below is Embedding Space's; its private half never
+#: leaves Embedding Space's servers.
 TRUSTED_KEYS: Dict[str, str] = {
     "589c4677fa61c61c": "dZMFedqlr5VlF5yt+sT0L86hrmprsLPCF6CLyIaA38U=",
 }
@@ -103,7 +102,7 @@ def key_id(public_key_b64: str) -> str:
 
 def read(path) -> Dict[str, bytes]:
     """The policy's files as bytes, from a folder or a ``.zip`` (files at the root of the archive
-    or inside one top-level folder, as Studio's download has them). Nothing is extracted."""
+    or inside one top-level folder). Nothing is extracted."""
     path = os.fspath(path)
     out: Dict[str, bytes] = {}
     if os.path.isdir(path):
@@ -229,7 +228,7 @@ def _manifest(files: Mapping[str, bytes]) -> Dict[str, Any]:
 def normalise_questions(questions: Mapping[str, Mapping]) -> Dict[str, Dict]:
     """Questions in vegaml's spelling, checked, so a malformed one is refused by name.
 
-    Accepts laya's spelling as well, which is what a Studio download's ``questions.json`` uses:
+    Accepts laya's spelling as well, which some exported ``questions.json`` files use:
     laya's yes/no type is ``noul`` where vegaml's is ``boolean``, and laya names a yes/no's two
     sides in ``labels`` where vegaml uses ``criteria``. A ``choice`` given as a list of options is
     turned into vegaml's ``{option: description}`` map.
@@ -582,7 +581,7 @@ def _reader_for(manifest: Mapping[str, Any], meta: Mapping[str, Any]) -> Optiona
 
 def load_policy(path, model=None, verify: Union[bool, str] = True, trusted=None,
                 **load_kw) -> Policy:
-    """Install a trained policy from a folder or Studio's downloaded ``.zip``, verified first.
+    """Install a trained policy from a folder or a signed ``.zip``, verified first.
 
     ``model`` is a loaded :class:`vegaml.Vega`; without one, the reader the policy names is
     loaded (``load_kw`` go to :func:`vegaml.load`, e.g. ``device="cpu"``). ``verify=True``
@@ -839,7 +838,7 @@ def fit_policy(model, rows: Any, questions: Optional[Mapping] = None, *, folds: 
     every confidence becomes 1.000 and the review line cannot be placed.
 
     The off-topic limit is the largest residual of the routing head (the first question) over
-    the calibration rows; a record past it goes to review. Studio also raises it to the residual
+    the calibration rows; a record past it goes to review. A policy may also raise it to the residual
     of generic off-topic messages, which a few hundred of your own rows cannot measure.
     """
     from .calibrate import calibrate as _calibrate

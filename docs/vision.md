@@ -1,10 +1,9 @@
 # Where this is going
 
-vegaml is built by [Embedding Space](https://embedding.in), a foundational AI lab. The aim is AI
-that knows when it does not know, keeps learning from the people it works for, and makes
-decisions that are good for them. The full statement is at
-[embedding.in/vision](https://embedding.in/vision); this page is the part that concerns this
-repository, with what is shipped and what is still research marked as such.
+vegaml is built by Embedding Space, a foundational AI lab. The aim is AI that knows when it
+does not know, keeps learning from the people it works for, and makes decisions that are good
+for them. This page is the part of that path that concerns this repository, with what is
+shipped and what is still research marked as such.
 
 ## What we believe
 
@@ -23,8 +22,8 @@ repository, with what is shipped and what is still research marked as such.
 | --- | --- | --- | --- |
 | 1 | **laya**, the System 1 decision model: one pass, no text generated | Shipped, September 2026 | [laya](https://github.com/NandhaKishorM/laya) |
 | 2 | **vega**, a decision engine built on physics: every answer is a valley, the input is a particle that settles | Shipped, October 2026 | [How it works](how-it-works.md), [vega-U](vega-u.md) |
-| 3 | **Continuous learning**, from a person or an LLM teacher | Shipped, November 2026 | [Licensing](licensing.md) |
-| 4 | **Direct weight-space editing**: a decision policy written straight into a model's weights, with no training run | In use | [What we measured](https://embedding.in/blog/a-decision-skill-written-into-the-weights) |
+| 3 | **Continuous learning**, from a person or an LLM teacher | Shipped, November 2026; not part of this package | |
+| 4 | **Direct weight-space editing**: a decision policy written straight into a model's weights, with no training run | In use | |
 | 5 | **Abstain and unbound for every LLM**, so a chatbot or an agent can stop and hand over instead of guessing | Research | |
 | 6 | **Systems that improve themselves**, from their own checked answers, with people setting the goal and keeping the controls | Research, early | |
 | 7 | **Abstract reasoning beyond the transformer**: models built on energy and physics, where reasoning means settling into a consistent state | Research | |

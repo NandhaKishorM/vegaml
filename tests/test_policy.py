@@ -91,7 +91,7 @@ def _keypair():
 
 
 def _studio_zip(folder, name="acme", key=None, laya_spelling=True, **fields):
-    """A zip the way Studio exports one: files in a top-level folder, questions in laya's spelling,
+    """An exported policy zip: files in a top-level folder, questions in laya's spelling,
     a manifest naming the reader and engine, signed when a key is given."""
     files = {n: (folder / n).read_bytes() for n in ("heads.npz", "calibration.json")}
     qs = json.loads((folder / "questions.json").read_bytes())

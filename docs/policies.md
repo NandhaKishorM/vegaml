@@ -10,7 +10,7 @@ and the off-topic limit for the routing question. Load one, and every answer com
 ```python
 import vegaml
 
-policy = vegaml.load_policy("acme-policy.zip")    # Embedding Studio's download, or a saved folder
+policy = vegaml.load_policy("acme-policy.zip")    # a signed policy file, or a saved folder
 policy.verified          # {"status": "signed", "signed_by": "Embedding Space (key 589c...)", "engine": "matches"}
 
 out = policy.decide("I was charged twice for my order")
@@ -28,9 +28,8 @@ it). Pass `model=vegaml.load(...)` to reuse one you already have, and `device=` 
 1. **Hashes.** Every file the manifest names must have exactly the SHA-256 it states. A changed
    or swapped file is refused, naming the file.
 2. **Signature.** A manifest that names a signing key must carry an Ed25519 signature that
-   verifies against a key this release trusts (`vegaml.policy.TRUSTED_KEYS`). Embedding Space
-   signs every policy Studio exports; its public key is also served at
-   `GET /v1/policy-signing-key` on the Studio API, so anyone can check one by hand.
+   verifies against a key this release trusts (`vegaml.policy.TRUSTED_KEYS`, which lists
+   Embedding Space's key).
 3. **Engine.** The loaded engine must be the one the heads were trained on: heads fitted on one
    reader's features are meaningless on another's.
 
@@ -77,7 +76,7 @@ calibrate on, so the calibration is measured on rows the heads never saw (or pas
 choice needs 35, a yes/no question 20. Those are floors.
 
 The off-topic limit is the largest residual of the routing head over the calibration rows.
-Studio also raises it to the residual of a bank of generic off-topic messages, which a few
+A policy may also raise it to the residual of a bank of generic off-topic messages, which a few
 hundred of your own rows cannot measure.
 
 ## Serving
@@ -91,7 +90,7 @@ curl -s localhost:8000/v1/decide -H 'content-type: application/json' -d '{"state
 The policy is verified before the port opens, and a request may leave `questions` out to ask the
 policy's own. `--unsigned-ok` serves a policy you saved yourself. See [HTTP API](http-api.md).
 
-## Studio's download
+## Exported .zip files
 
-Studio's `.zip` holds the policy in one top-level folder and spells yes/no questions `noul` (the
-spelling laya uses); `load_policy` reads both spellings and needs nothing unpacked.
+A policy `.zip` may hold the policy in one top-level folder and spell yes/no questions `noul` (the
+spelling laya uses); `load_policy` reads both layouts and both spellings, and needs nothing unpacked.

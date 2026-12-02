@@ -49,7 +49,7 @@ from .ttt import TTTHead
 # so they belong in __all__ rather than merely being present as module attributes.
 __all__ = ["load", "Vega", "TTTHead", "Band", "fetch", "default_token", "label_ids", "MODES",
            "attach", "calibrate", "load_policy", "fit_policy", "__version__"]
-__version__ = "0.20.6"
+__version__ = "0.20.7"
 
 MODES = ("auto", "engine", "ttt", "both")
 
@@ -525,7 +525,7 @@ class Vega:
 
     # ------------------------------------------------------------------ policies
     def load_policy(self, path, verify=True):
-        """A trained policy (Embedding Studio's ``.zip`` or a saved folder) installed on this model.
+        """A trained policy (a signed ``.zip`` or a saved folder) installed on this model.
 
         See :func:`vegaml.policy.load_policy`; this is that call with this model already loaded."""
         from .policy import load_policy
@@ -584,7 +584,7 @@ def load(repo_or_path: Optional[str] = None, **kw) -> Vega:
 
 
 def load_policy(path, model: Optional[Vega] = None, verify=True, **load_kw):
-    """Load a trained policy: Embedding Studio's downloaded ``.zip``, or a folder saved by
+    """Load a trained policy: a signed ``.zip``, or a folder saved by
     :meth:`vegaml.policy.Policy.save`. Verified before anything is installed, then every
     :meth:`~vegaml.policy.Policy.decide` routes each answer "auto" or "review" by itself.
 
@@ -627,8 +627,6 @@ del _calibrate_fn, _importlib
 def __getattr__(name):
     if name in ("Learner", "Escalator", "learn"):
         raise AttributeError(
-            "Continuous learning is not part of the open vegaml package. It is available from Embedding "
-            "Space under a commercial licence, and as the hosted vega Proxy: https://embedding.in/licence, "
-            "https://platform.embedding.in, or nandakishor@embedding.in."
+            "Continuous learning is not part of the open vegaml package."
         )
     raise AttributeError("module 'vegaml' has no attribute %r" % name)

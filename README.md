@@ -17,8 +17,6 @@ Calibrated probabilities, an honest "I should not decide", 73k tokens of context
   <a href="#quick-start">Quick start</a> ·
   <a href="https://nandhakishorm.github.io/vegaml/">Docs</a> ·
   <a href="#benchmarks-at-a-glance">Benchmarks</a> ·
-  <a href="https://embedding.in">For teams</a> ·
-  <a href="https://embedding.in/licence">Commercial licence</a> ·
   <a href="#where-this-is-going">Vision</a>
 </p>
 
@@ -59,13 +57,11 @@ out = v.decide("Third notice. Pay the overdue invoice now.",
 out["answers"]["team"]["choice"]                    # 'billing', with probs, a conformal set and abstain
 ```
 
-**Continuous learning: [embedding.in](https://embedding.in).** vega, our decision engine that keeps learning from your LLM's answers and your people's corrections, and asks the LLM less over time. Use it as a hosted API, or license it to run on your own CPUs.
-
 ## Licence at a glance
 
 **vegaml is Apache 2.0**: the decision engine, heads fitted on your labels, calibration, policies, images, audio, video and serving are free for any use, including commercial.
 
-Continuous learning (a model that keeps learning from the answers your team confirms, or from a teacher model) is not part of this open package. It is available from Embedding Space under a commercial licence. Write to nandakishor@embedding.in or see [embedding.in/licence](https://embedding.in/licence).
+Continuous learning (a model that keeps learning from the answers your team confirms, or from a teacher model) is not part of this open package.
 
 ## What it does
 
@@ -74,12 +70,10 @@ Continuous learning (a model that keeps learning from the answers your team conf
 - **Abstain and unbound.** Every engine answer carries a calibrated probability, a conformal answer set, an `abstain` flag when it should not commit, and an `unbound` flag when the input sits far from every answer (likely off-distribution).
 - **Physics, not text generation.** Each candidate answer is a well in an energy landscape; the input becomes a particle that rolls and settles in one of them. Deterministic, constant cost, nothing generated. See [How it works](#how-it-works).
 - **Any LLM as the reader.** vega-U is one 14.3M engine over any frozen reader from 0.8B to 27B, and `vegaml.attach()` connects your own.
-- **Keeps learning, as a commercial add-on.** Continuous learning (a model that keeps learning from the answers your team confirms, or from a teacher model) is not part of this open package. It is available from Embedding Space under a commercial licence. Write to nandakishor@embedding.in or see [embedding.in/licence](https://embedding.in/licence).
-
-> **From Embedding Space: [vega, a decision engine that keeps learning](https://embedding.in).** Point your LLM client's base URL at vega: it answers your app's routine decisions, learns from every LLM answer and every correction your people make, and asks the LLM less over time (99% to 40% of calls across 3,000 requests, at the LLM's accuracy). It runs on a small CPU, and banks and regulated teams can license it for their own machines. Also: [team rules for AI coding agents](https://embedding.in/team-rules). [Get a key](https://platform.embedding.in) · [Docs](https://platform.embedding.in/docs) · [Enterprise licence](https://embedding.in/#enterprise)
 
 ## What's new
 
+- **0.20.7.** README, docs and docstrings trimmed to the open package. Decisions are unchanged.
 - **0.20.6.** Gemma 4 E2B and E4B load as readers: their audio part has no sdpa attention, so that part alone falls back to eager and the text layers vega reads keep sdpa.
 - **0.20.2.** vegaml is the decision engine and nothing else: one package, Apache 2.0. Documentation and packaging updated to match.
 
@@ -137,7 +131,6 @@ pip install vegaml
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1ZxS_Ee4-oyfo8ePKiAgbehv5I1Rh3F7O?usp=sharing)
 
 Inference on a single T4, end to end, in the browser.
-
 
 <sub>Releases are cut by tagging `vX.Y.Z`: CI builds, checks the version matches the tag, and
 publishes through PyPI Trusted Publishing, so no API token exists in this repository.</sub>
@@ -515,8 +508,8 @@ out["route"]                                       # "auto" or "review", with a 
 ```
 
 A policy is the heads, the calibration, the review band and the off-topic limit, trained on your
-own rows. Loading one checks every file's SHA-256, the Ed25519 signature Embedding Space puts on
-Studio's exports, and that the reader loaded is the one it was trained on; a changed file, a
+own rows. Loading one checks every file's SHA-256, its Ed25519 signature against the keys this release
+trusts, and that the reader loaded is the one it was trained on; a changed file, a
 foreign signature or the wrong reader is refused by name. Every answer is then routed `auto` or
 `review` for one of four stated reasons: the record is off-topic, the question is not calibrated,
 the conformal set cannot settle on one option, or the policy's review line. `vegaml.fit_policy`
@@ -548,12 +541,6 @@ Three, named in every question's `type` field:
 question using the old name is rejected with the valid types listed, rather than silently
 reinterpreted. Checkpoints published before the change key their conformal thresholds by the old
 name; the loader remaps them, so an older checkpoint still loads with its prediction sets intact.
-
-## Continuous learning
-
-Continuous learning (a model that keeps learning from the answers your team confirms, or from a teacher model) is not part of this open package. It is available from Embedding Space under a commercial licence. Write to nandakishor@embedding.in or see [embedding.in/licence](https://embedding.in/licence).
-
-What it does, measured: across 14 decision templates it went from 84.7% right on day one to 96.0% after 120 confirmed answers, and with a language model as the only teacher it went from 35% to 85% on 59 assistant intents while the share of records sent to the teacher fell from 100% to 43%. The method is described in the [documentation](https://nandhakishorm.github.io/vegaml/vision/).
 
 ## vega-U: one engine, any reader
 
@@ -643,19 +630,19 @@ Runnable starts for each live in [examples/](examples/).
 
 ## Where this is going
 
-vegaml is built by [Embedding Space](https://embedding.in), a foundational AI lab. The aim is AI that knows when it does not know, keeps learning from the people it works for, and makes decisions that are good for them.
+vegaml is built by Embedding Space, a foundational AI lab. The aim is AI that knows when it does not know, keeps learning from the people it works for, and makes decisions that are good for them.
 
 | | Step | Status |
 | --- | --- | --- |
 | 1 | [laya](https://github.com/NandhaKishorM/laya), the System 1 decision model: one pass, no text generated | Shipped |
 | 2 | vega, a decision engine built on physics ([how it works](#how-it-works)) | Shipped |
-| 3 | Continuous learning from a person or an LLM teacher ([commercial](#continuous-learning)) | Shipped |
-| 4 | Direct weight-space editing: a decision policy written straight into a model's weights, with no training run ([what we measured](https://embedding.in/blog/a-decision-skill-written-into-the-weights)) | In use |
+| 3 | Continuous learning from a person or an LLM teacher (not part of this package) | Shipped |
+| 4 | Direct weight-space editing: a decision policy written straight into a model's weights, with no training run | In use |
 | 5 | Abstain and unbound for every LLM, so a chatbot or an agent can stop and hand over instead of guessing | Research |
 | 6 | Systems that improve themselves from their own checked answers, under human control | Research, early; no claim yet |
 | 7 | Abstract reasoning beyond the transformer, with models built on energy and physics | Research |
 
-The full statement: [embedding.in/vision](https://embedding.in/vision), and [the same path in the docs](https://nandhakishorm.github.io/vegaml/vision/).
+The same path in the docs: [Where this is going](https://nandhakishorm.github.io/vegaml/vision/).
 
 ## The earlier checkpoints
 
@@ -871,4 +858,4 @@ pickle. Tests enforce that allow-list, and CI fails on any `pickle`, `torch.load
 
 ## Licence
 
-Apache 2.0, see [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md). Continuous learning is not part of this repository; it is licensed commercially by Embedding Space: [embedding.in/licence](https://embedding.in/licence), or write to nandakishor@embedding.in.
+Apache 2.0, see [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md).

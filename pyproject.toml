@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vegaml"
-version = "0.20.6"
+version = "0.20.7"
 description = "Typed decisions from a frozen language model and a small physics engine: calibrated probabilities, conformal sets, 73k context, images, speech."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -30,7 +30,7 @@ dependencies = [
   "safetensors>=0.4",
   "huggingface_hub>=0.30,<3.0",
   "numpy>=1.24",
-  # Verifies the Ed25519 signature on a policy Embedding Studio exports (vegaml.policy).
+  # Verifies the Ed25519 signature on a signed policy (vegaml.policy).
   "cryptography>=42",
 ]
 
@@ -66,10 +66,9 @@ vegaml-eval = "vegaml.evals:main"
 vegaml-calibrate = "vegaml.recalibrate:main"
 
 [project.urls]
-Homepage = "https://embedding.in"
+Homepage = "https://github.com/NandhaKishorM/vegaml"
 Documentation = "https://nandhakishorm.github.io/vegaml/"
 Repository = "https://github.com/NandhaKishorM/vegaml"
-"Embedding Studio" = "https://studio.embedding.in"
 Issues = "https://github.com/NandhaKishorM/vegaml/issues"
 
 [tool.setuptools]

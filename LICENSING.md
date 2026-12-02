@@ -7,12 +7,7 @@ audio and video paths and the servers. It is free for any use, including commerc
 ## Continuous learning
 
 Continuous learning (a model that keeps learning from the answers your team confirms, or from a teacher
-model) is not part of this repository. It is available from Embedding Space under a commercial licence,
-and as the hosted vega Proxy:
-
-- Terms, and a quote for your company: https://embedding.in/licence
-- Hosted: https://platform.embedding.in
-- Write to: nandakishor@embedding.in
+model) is not part of this repository.
 
 ## Contributions
 

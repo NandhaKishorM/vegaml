@@ -27,7 +27,7 @@ trouble of labelling data wants deployed. Each answer also carries an `audit` bl
 engine, the reader and the calibration version that produced it, because a decision nobody can
 re-run is a decision nobody can defend.
 
---policy serves a trained policy: Embedding Studio's downloaded .zip or a folder saved by
+--policy serves a trained policy: a signed .zip or a folder saved by
 `vegaml.policy.Policy.save`. It is verified before the port opens (file hashes, signature, and
 that the loaded reader is the one it was trained on; see :mod:`vegaml.policy`), and the reader it
 was trained on is loaded unless --model names one. Every answer then carries ``route`` ("auto" or
@@ -204,7 +204,7 @@ def main(argv: Optional[list] = None) -> int:
     ap.add_argument("--calibration", default=None, metavar="FILE",
                     help="a calibration.json from `vegaml-calibrate fit`, applied to every answer")
     ap.add_argument("--policy", default=None, metavar="ZIP_OR_DIR",
-                    help="a trained policy (Studio's .zip or a saved folder), verified before the "
+                    help="a trained policy (a signed .zip or a saved folder), verified before the "
                          "port opens; every answer is routed auto or review")
     ap.add_argument("--unsigned-ok", action="store_true",
                     help="with --policy: serve an unsigned policy (the default refuses one)")

@@ -30,8 +30,6 @@ Start with the [quick start](quickstart.md), or read [how it works](how-it-works
 - **Physics, not text generation.** Each candidate answer is a well in an energy landscape; the
   input is a particle that rolls and settles in one. Deterministic, constant cost.
 - **Any LLM as the reader.** One 14.3M engine over any frozen reader from 0.8B to 27B.
-- **Keeps learning, commercially.** Continuous learning from confirmed answers or from a teacher is
-  available from Embedding Space under a commercial licence: see [Licensing](licensing.md).
 
 ## Measured
 
@@ -62,7 +60,7 @@ engine's edge is cold start and new options. The full boards, methods and caveat
 | [Structured](structured.md) | A pydantic model as the question sheet and the answer |
 | [Guard](guard.md) | A prompt-injection guard as a question sheet, and how to score one |
 | [Cascade](router.md) | The 0.8B answers what it can settle, the 4B gets the rest |
-| [Policies](policies.md) | Load a trained policy (Studio's signed .zip), verified; every answer routed auto or review |
+| [Policies](policies.md) | Load a trained, signed policy (.zip), verified; every answer routed auto or review |
 | [Calibration](calibration.md) | Refit the probabilities on your own labels |
 | [Escalation](escalation.md) | The review band, `vegaml-calibrate`, and the drift watch |
 | [CPU serving](cpu.md) | Threads, readers and int8 on a box with no GPU |
@@ -70,7 +68,7 @@ engine's edge is cold start and new options. The full boards, methods and caveat
 | [LangChain](langchain.md) | Decisions as chain nodes: route, gate, annotate |
 | [ONNX](onnx.md) | Export the engine, run it anywhere onnxruntime does |
 | [MLX](mlx.md) | The engine on Apple silicon without torch |
-| [Licensing](licensing.md) | Two packages, two licences, and who needs a commercial one |
+| [Licensing](licensing.md) | Apache 2.0, free for any use |
 | [API reference](reference/index.md) | Every argument, generated from the docstrings |
 | [Where this is going](vision.md) | The lab's path from laya to vega to what comes next |
 | [Docker](docker.md) | The HTTP server as a container |
@@ -83,6 +81,4 @@ each add exactly one surface: `[audio]` brings soundfile for `decide_audio` on a
 ## Links
 
 - Source: [github.com/NandhaKishorM/vegaml](https://github.com/NandhaKishorM/vegaml)
-- Hosted vega Proxy: [platform.embedding.in](https://platform.embedding.in)
-- The lab: [embedding.in](https://embedding.in) and its [vision](https://embedding.in/vision)
 - The paper: [doi:10.20944/preprints202611.0781.v1](https://doi.org/10.20944/preprints202611.0781.v1)
