@@ -110,6 +110,9 @@ def test_perception_loads_float32_then_moves_to_mps(monkeypatch):
     stub.__version__ = "5.17.0"
     stub.AutoTokenizer = types.SimpleNamespace(from_pretrained=lambda path: object())
     stub.AutoModelForCausalLM = types.SimpleNamespace(from_pretrained=load_model)
+    # load_causal_lm also imports these for readers whose audio part has no sdpa kernel.
+    stub.AutoConfig = types.SimpleNamespace(from_pretrained=lambda path: None)
+    stub.PretrainedConfig = type("PretrainedConfig", (), {})
     monkeypatch.setitem(sys.modules, "transformers", stub)
     Perception("test/backbone", torch.device("mps"), [0], [0])
     assert seen["dtype"] == torch.float32

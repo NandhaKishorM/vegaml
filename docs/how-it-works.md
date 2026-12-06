@@ -69,7 +69,7 @@ readers from 0.8B to 27B, and `vegaml.attach()` connects your own. See [vega-U](
   rows.
 
 Continuous learning builds on the second: heads that are refitted as your team confirms answers. It is
-available from Embedding Space under a commercial licence, see [Licensing](licensing.md).
+not part of this package.
 
 ## The paper
 
