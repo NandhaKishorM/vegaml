@@ -18,6 +18,7 @@ Answers then also carry "adapter" (name or None) and "gate".
 import glob
 import hashlib
 import json
+import logging
 import os
 import time
 
@@ -42,6 +43,8 @@ from ._common import (
     thermal_features,
     thermal_tau,
 )
+
+logger = logging.getLogger(__name__)
 
 
 class Vega:
@@ -113,9 +116,9 @@ class Vega:
         self.risk = cal.get("default_risk", "0.1")
         self.unbound = cal.get("unbound_threshold", float("inf"))
         if not cal:
-            print("vega: no calibration block in vega_config.json, so probabilities are raw and "
-                  "prediction_set is None. vegaml.calibrate(model_dir, examples, questions) "
-                  "refits it on your own labelled examples.")
+            logger.warning("vega: no calibration block in vega_config.json, so probabilities are raw and "
+                           "prediction_set is None. vegaml.calibrate(model_dir, examples, questions) "
+                           "refits it on your own labelled examples.")
         self.adapters = []
         self._sha = None
         assert adapters in ("auto", "on", "off"), adapters
@@ -123,11 +126,12 @@ class Vega:
             for js in sorted(glob.glob(os.path.join(model_dir, "adapters", "*.json"))):
                 meta = json.load(open(js, encoding="utf-8"))
                 if adapters == "auto" and not meta.get("gate_trained"):
-                    print("vega: adapter '%s' has no trained gate (fitted without replay data); load it with "
-                          "adapters=\"on\" to use it" % meta["name"])
+                    logger.warning("vega: adapter '%s' has no trained gate (fitted without replay data); load it "
+                                   "with adapters=\"on\" to use it", meta["name"])
                     continue
                 if meta.get("base_engine_sha256") and meta["base_engine_sha256"] != self.base_sha256():
-                    print("vega: adapter '%s' was trained on a different base engine - skipped" % meta["name"])
+                    logger.warning("vega: adapter '%s' was trained on a different base engine - skipped",
+                                   meta["name"])
                     continue
                 self.add_adapter(load_file(js[:-len(".json")] + ".safetensors"), meta)
         self.set_adapters(adapters)
@@ -162,7 +166,8 @@ class Vega:
         """"auto" (gated), "on" (all adapters always on) or "off" (base engine exactly)."""
         assert mode in ("auto", "on", "off"), mode
         if mode == "on" and len(self.adapters) > 1:
-            print("vega: %d adapters all on at once; \"auto\" lets each question pick" % len(self.adapters))
+            logger.warning("vega: %d adapters all on at once; \"auto\" lets each question pick",
+                           len(self.adapters))
         self._core().adapter_mode = mode if self.adapters else "off"
 
     def _cal(self, r):
