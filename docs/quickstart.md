@@ -66,14 +66,8 @@ engine). A head is sharper on labels it has seen and carries no abstain flag; th
 questions it has never seen. To package the questions, heads and calibration as one signed file,
 see [Policies](policies.md).
 
-## Keep learning
-
-Continuous learning, a model that learns from every answer you confirm or from a teacher model, is
-available from Embedding Space under a commercial licence: see [Licensing](licensing.md).
-
 ## Where next
 
 - Serve it: [CLI](cli.md), [HTTP API](http-api.md), [MCP](mcp.md), [Docker](docker.md)
 - No GPU: [CPU serving](cpu.md), [ONNX](onnx.md), [MLX](mlx.md)
 - Measure it on your data: [Evals](evals.md), [Calibration](calibration.md), [Escalation](escalation.md)
-- Hosted: the vega Proxy at [platform.embedding.in](https://platform.embedding.in)
