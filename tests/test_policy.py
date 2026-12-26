@@ -168,6 +168,55 @@ def test_save_then_load_round_trips_with_an_unsigned_manifest(fitted, tmp_path):
     assert a["route"] == b["route"]
 
 
+def _reader_asked_for(monkeypatch, folder, **kw):
+    """What load_policy hands vegaml.load when no model= is given. Nothing is downloaded."""
+    asked = []
+
+    def spy(reader=None, **_):
+        asked.append(reader)
+        return FakeVega(_Engine())
+
+    monkeypatch.setattr(vegaml, "load", spy)
+    P.load_policy(folder, **kw)
+    assert len(asked) == 1
+    return asked[0]
+
+
+def _saved_for_reader(fitted, monkeypatch, folder, name):
+    monkeypatch.setitem(fitted.model.engine.cfg, "backbone_name", name)
+    fitted.save(folder)
+    return folder
+
+
+@pytest.mark.parametrize("name, wanted", [
+    ("Qwen3.5-0.8B", None), ("Qwen/Qwen3.5-0.8B", None), ("nandakishorm/vega-U", None), ("0.8b", None),
+    ("Qwen3.5-4B", "4b"), ("Qwen/Qwen3.5-4B", "4b"), ("4b", "4b"),
+    ("gemma-3-1b-it", "gemma-1b"), ("google/gemma-3-1b-it", "gemma-1b"), ("gemma-1b", "gemma-1b"),
+])
+def test_a_published_reader_is_loaded_by_its_whole_name(fitted, monkeypatch, tmp_path, name, wanted):
+    folder = _saved_for_reader(fitted, monkeypatch, tmp_path / "p", name)
+    assert _reader_asked_for(monkeypatch, folder) == wanted
+
+
+@pytest.mark.parametrize("verify", [True, False])
+@pytest.mark.parametrize("name", ["gemma-3-4b-it", "model-4bit", "SmolLM2-1.7B-Instruct", "Qwen3.8-27B"])
+def test_an_unknown_reader_is_refused_before_anything_is_loaded(fitted, monkeypatch, tmp_path, name, verify):
+    folder = _saved_for_reader(fitted, monkeypatch, tmp_path / "p", name)
+    monkeypatch.setattr(vegaml, "load", lambda *a, **k: pytest.fail("a reader was loaded"))
+    with pytest.raises(P.PolicyError, match="model=") as e:
+        P.load_policy(folder, verify=verify)
+    assert name in str(e.value)
+    # the way out the message names
+    assert P.load_policy(folder, model=FakeVega(_Engine()), verify=verify).model is not None
+
+
+def test_a_local_reader_folder_is_loaded_from_its_path_whatever_it_is_called(fitted, monkeypatch, tmp_path):
+    local = tmp_path / "gemma-3-4b-it"
+    local.mkdir()
+    folder = _saved_for_reader(fitted, monkeypatch, tmp_path / "p", str(local))
+    assert _reader_asked_for(monkeypatch, folder) == str(local)
+
+
 def test_a_signed_studio_zip_loads_verified_with_laya_spelled_questions(fitted, tmp_path):
     fitted.save(tmp_path / "p")
     key = _keypair()

@@ -60,13 +60,13 @@ import io
 import json
 import math
 import os
-import re
 import zipfile
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple, Union
 
 import numpy as np
 
 from . import label_ids
+from .hub import DEFAULT_REPO, READER_HUB_IDS, VARIANTS
 from .ttt import TTTHead
 
 __all__ = ["Policy", "PolicyError", "load_policy", "fit_policy", "save_policy", "load_rows",
@@ -567,16 +567,32 @@ class Policy:
 
 
 # ----------------------------------------------------------------------------- loading
+def _published_readers() -> Dict[str, Optional[str]]:
+    """Every name a published reader goes by, lower-cased, to what loads it. The default is None."""
+    names: Dict[str, Optional[str]] = {"": None, "true": None, DEFAULT_REPO.lower(): None}
+    for size, folder in VARIANTS.items():
+        wanted = size if folder else None
+        folder = folder or "Qwen3.5-0.8B"
+        for name in (size, folder, READER_HUB_IDS[folder]):
+            names[name.lower()] = wanted
+    return names
+
+
 def _reader_for(manifest: Mapping[str, Any], meta: Mapping[str, Any]) -> Optional[str]:
-    """What to hand :func:`vegaml.load` for the reader a policy was trained on."""
+    """What to hand :func:`vegaml.load` for the reader a policy was trained on.
+
+    The whole name is compared, never a part of it: "gemma-3-4b-it" is not the published 4B.
+    """
     reader = str(manifest.get("reader") or meta.get("model") or "")
-    if re.search(r"4b", reader, re.I):
-        return "4b"
-    if not reader or reader in ("nandakishorm/vega-U", "0.8b", "True"):
-        return None
+    published = _published_readers()
+    if reader.lower() in published:
+        return published[reader.lower()]
     if os.path.isdir(reader):
         return reader
-    return None
+    raise PolicyError(
+        "the policy was trained on the reader %r, which is neither a published reader nor a "
+        "folder on this machine. Load that reader yourself and pass it: "
+        "load_policy(path, model=vegaml.load(...))" % reader)
 
 
 def load_policy(path, model=None, verify: Union[bool, str] = True, trusted=None,
@@ -584,7 +600,8 @@ def load_policy(path, model=None, verify: Union[bool, str] = True, trusted=None,
     """Install a trained policy from a folder or a signed ``.zip``, verified first.
 
     ``model`` is a loaded :class:`vegaml.Vega`; without one, the reader the policy names is
-    loaded (``load_kw`` go to :func:`vegaml.load`, e.g. ``device="cpu"``). ``verify=True``
+    loaded (``load_kw`` go to :func:`vegaml.load`, e.g. ``device="cpu"``). A reader that is
+    neither published nor a local folder raises :class:`PolicyError`. ``verify=True``
     checks hashes, signature and engine; ``verify="signed"`` also refuses an unsigned policy;
     ``verify=False`` checks nothing. Returns a :class:`Policy`; ``policy.verified`` says what
     was checked.
