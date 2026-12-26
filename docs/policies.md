@@ -22,6 +22,8 @@ out["outbound"]                             # {"residual", "limit", "question", 
 
 With no `model=`, `load_policy` loads the reader the policy was trained on (the manifest names
 it). Pass `model=vegaml.load(...)` to reuse one you already have, and `device=` like any load.
+A reader that is neither published nor a folder on this machine is refused with a `PolicyError`
+before anything is loaded; load it yourself and pass it as `model=`.
 
 ## Verified before anything is installed
 
